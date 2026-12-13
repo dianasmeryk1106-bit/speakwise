@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: speakwise
+    runtime: node
+    plan: starter
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: speakwise-data
+      mountPath: /var/data
+      sizeGB: 1
